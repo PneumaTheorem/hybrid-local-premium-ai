@@ -43,10 +43,15 @@ Yixuan's current principle: **the local model gives the first answer, optimistic
 ## Files
 
 - [`SOP_hybrid_models.md`](SOP_hybrid_models.md): the working rules for the division of labor (sanitized).
-- [`results.md`](results.md): data tables for each round.
+- [`results.md`](results.md): data tables for each round, including the premium-model cost by stage (rounds 3 and 4) and the critique round (A, B, C).
 
 ## Not done yet
 
 - LoRA fine-tuning of the local model to abstain. Dataset: 254 rows; target for a useful v1: 500+.
 - A round on batch work where the output is at least 5x the spec, with units of a whole function or file.
-- Tests still pending: self-critique (the local model critiques its own output presented as someone else's), bulk revise, and whether the local model as a supervisor catches a case where the goal itself was wrong.
+## Done since the first publish
+
+- Premium-model cost split by stage for rounds 3 and 4 (estimates, rebuilt from artifacts). Finding the untranslated strings was the largest share in round 3 (46%); checking and review was the largest in round 4 (36%). Translation was 17% and 11%, well under the expected 40%.
+- Self-critique: asked to critique its own translations presented as someone else's, the local model flagged 100% of them, correct ones included. The critique did not discriminate.
+- Bulk revise: revising the whole batch fixed 37 of 43 meaning errors (86%), at about the cost of the premium model translating everything itself.
+- Purpose check: in an image-processing case where the goal itself had been misjudged, the local model stated the goal as blurring only a small region in 5 of 5 runs on the full record. It can't serve as a purpose supervisor.
